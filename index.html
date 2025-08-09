@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Supply‑Chain Maturity Assessment</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f6f7;
+    }
+    header {
+      background-color: #263238;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    main {
+      max-width: 900px;
+      margin: 1rem auto;
+      background-color: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 1.5rem;
+    }
+    fieldset {
+      border: 1px solid #ccc;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    select, input[type="text"], input[type="email"], textarea {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    textarea {
+      min-height: 150px;
+    }
+    button {
+      background-color: #00796b;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #b0bec5;
+      cursor: not-allowed;
+    }
+    #result {
+      margin-top: 2rem;
+    }
+    canvas {
+      max-width: 100%;
+    }
+  </style>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Digital Supply‑Chain Maturity Assessment</h1>
+  </header>
+  <main>
+    <form id="assessment-form">
+      <h2>User Information</h2>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required />
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+
+      <!-- Strategy & Leadership -->
+      <fieldset>
+        <legend>1 Strategy & Leadership</legend>
+        <label for="strategy1">How clearly has your organization defined a digital supply‑chain strategy?</label>
+        <select id="strategy1" required>
+          <option value="1">No defined strategy</option>
+          <option value="2">Informal ideas</option>
+          <option value="3">Documented road map</option>
+          <option value="4">Integrated with corporate plan</option>
+        </select>
+        <label for="strategy2">What is the level of executive sponsorship for supply‑chain digitization?</label>
+        <select id="strategy2" required>
+          <option value="1">None</option>
+          <option value="2">Some sponsorship</option>
+          <option value="3">Formal sponsorship with budgets</option>
+          <option value="4">Fully embedded in leadership agenda</option>
+        </select>
+        <label for="strategy3">How would you describe the organization’s culture toward innovation?</label>
+        <select id="strategy3" required>
+          <option value="1">Risk‑averse</option>
+          <option value="2">Cautious experimentation</option>
+          <option value="3">Supportive of pilots</option>
+          <option value="4">Innovation‑driven</option>
+        </select>
+      </fieldset>
+
+      <!-- Process & Integration -->
+      <fieldset>
+        <legend>2 Process & Integration</legend>
+        <label for="process1">How are planning processes executed across functions?</label>
+        <select id="process1" required>
+          <option value="1">Manual, siloed</option>
+          <option value="2">Basic coordination</option>
+          <option value="3">Integrated S&OP</option>
+          <option value="4">Continuous closed‑loop planning</option>
+        </select>
+        <label for="process2">What is the degree of automation in operational processes?</label>
+        <select id="process2" required>
+          <option value="1">Mostly manual</option>
+          <option value="2">Some automated workflows</option>
+          <option value="3">Automated for high‑volume tasks</option>
+          <option value="4">End‑to‑end automation with exceptions</option>
+        </select>
+        <label for="process3">How do partners collaborate across the supply chain?</label>
+        <select id="process3" required>
+          <option value="1">Transactional interactions</option>
+          <option value="2">Limited collaboration</option>
+          <option value="3">Collaborative projects</option>
+          <option value="4">Real‑time digital collaboration using shared platforms</option>
+        </select>
+      </fieldset>
+
+      <!-- Data & Analytics -->
+      <fieldset>
+        <legend>3 Data & Analytics</legend>
+        <label for="data1">What data sources are used for forecasting and decision‑making?</label>
+        <select id="data1" required>
+          <option value="1">Historical internal data only</option>
+          <option value="2">Internal data with some external feeds</option>
+          <option value="3">Integrated internal & external data</option>
+          <option value="4">Real‑time streaming data and predictive models</option>
+        </select>
+        <label for="data2">How would you rate the organization’s analytics capabilities?</label>
+        <select id="data2" required>
+          <option value="1">Descriptive reporting</option>
+          <option value="2">Diagnostic analytics</option>
+          <option value="3">Predictive analytics</option>
+          <option value="4">Prescriptive/AI‑driven recommendations</option>
+        </select>
+        <label for="data3">How transparent is your supply‑chain data across partners?</label>
+        <select id="data3" required>
+          <option value="1">Minimal visibility</option>
+          <option value="2">Basic sharing of transaction data</option>
+          <option value="3">Collaborative dashboards</option>
+          <option value="4">Shared “supply‑chain cloud” and digital control tower</option>
+        </select>
+      </fieldset>
+
+      <!-- Technology & Infrastructure -->
+      <fieldset>
+        <legend>4 Technology & Infrastructure</legend>
+        <label for="tech1">What is the current state of technology supporting supply‑chain operations?</label>
+        <select id="tech1" required>
+          <option value="1">Legacy systems with limited integration</option>
+          <option value="2">Upgraded ERP/MES but not integrated</option>
+          <option value="3">Integrated suite of supply‑chain applications</option>
+          <option value="4">Cloud‑based, modular platform with IoT/robotics integration</option>
+        </select>
+        <label for="tech2">To what extent are physical operations automated with advanced equipment?</label>
+        <select id="tech2" required>
+          <option value="1">None</option>
+          <option value="2">Limited pilot</option>
+          <option value="3">Moderate adoption</option>
+          <option value="4">Widespread use integrated with planning systems</option>
+        </select>
+        <label for="tech3">How scalable and flexible is your IT infrastructure?</label>
+        <select id="tech3" required>
+          <option value="1">Rigid infrastructure</option>
+          <option value="2">Some flexibility</option>
+          <option value="3">Modular architecture</option>
+          <option value="4">Fully API‑driven, supports plug‑and‑play technologies</option>
+        </select>
+      </fieldset>
+
+      <!-- Workforce & Organization -->
+      <fieldset>
+        <legend>5 Workforce & Organization</legend>
+        <label for="work1">How would you rate digital and analytical skills within the workforce?</label>
+        <select id="work1" required>
+          <option value="1">Limited skills</option>
+          <option value="2">Moderate skills</option>
+          <option value="3">Strong in key areas</option>
+          <option value="4">Continuously upskilling, data‑literate workforce</option>
+        </select>
+        <label for="work2">What is the level of agility in project execution?</label>
+        <select id="work2" required>
+          <option value="1">Traditional waterfall</option>
+          <option value="2">Hybrid</option>
+          <option value="3">Agile teams for some initiatives</option>
+          <option value="4">Enterprise‑wide agile and design‑thinking practices</option>
+        </select>
+        <label for="work3">How are roles and responsibilities structured for digital initiatives?</label>
+        <select id="work3" required>
+          <option value="1">No dedicated roles</option>
+          <option value="2">Digital tasks add‑on to existing roles</option>
+          <option value="3">Dedicated digital team</option>
+          <option value="4">Digital embedded into all functions with clear governance</option>
+        </select>
+      </fieldset>
+
+      <!-- Free Text -->
+      <label for="freeText">Additional information (optional, max 3000 characters)</label>
+      <textarea id="freeText" maxlength="3000" placeholder="Share any unique challenges or goals..."></textarea>
+
+      <button type="submit" id="submit-btn">Submit</button>
+    </form>
+
+    <div id="result" style="display:none;">
+      <h2>Assessment Results</h2>
+      <p id="summary"></p>
+      <canvas id="radarChart" width="400" height="400"></canvas>
+    </div>
+  </main>
+  <script>
+    const form = document.getElementById('assessment-form');
+    const resultDiv = document.getElementById('result');
+    const summaryP = document.getElementById('summary');
+    let radarChart;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      // Disable submit to prevent multiple submissions
+      document.getElementById('submit-btn').disabled = true;
+      // Collect answers
+      const data = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        answers: {
+          strategy: [document.getElementById('strategy1').value, document.getElementById('strategy2').value, document.getElementById('strategy3').value],
+          process: [document.getElementById('process1').value, document.getElementById('process2').value, document.getElementById('process3').value],
+          data: [document.getElementById('data1').value, document.getElementById('data2').value, document.getElementById('data3').value],
+          tech: [document.getElementById('tech1').value, document.getElementById('tech2').value, document.getElementById('tech3').value],
+          workforce: [document.getElementById('work1').value, document.getElementById('work2').value, document.getElementById('work3').value],
+        },
+        freeText: document.getElementById('freeText').value.trim()
+      };
+      try {
+        const res = await fetch('/api/assess', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          alert(err.error || 'Error submitting assessment.');
+          document.getElementById('submit-btn').disabled = false;
+          return;
+        }
+        const result = await res.json();
+        // Display results
+        summaryP.innerHTML = `<strong>Name:</strong> ${result.name}<br>
+                              <strong>Email:</strong> ${result.email}<br>
+                              <strong>Overall Score:</strong> ${result.overall.toFixed(1)}%<br>
+                              <strong>Maturity Quadrant:</strong> ${result.quadrant}<br>
+                              <strong>Recommendations:</strong> ${result.recommendations}`;
+        const labels = ['Strategy', 'Process', 'Data', 'Technology', 'Workforce'];
+        const scores = [result.dimensions.strategy, result.dimensions.process, result.dimensions.data, result.dimensions.tech, result.dimensions.workforce];
+        // Render radar chart
+        const ctx = document.getElementById('radarChart').getContext('2d');
+        if (radarChart) radarChart.destroy();
+        radarChart = new Chart(ctx, {
+          type: 'radar',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'Dimension Score (%)',
+              data: scores,
+              backgroundColor: 'rgba(0, 150, 136, 0.2)',
+              borderColor: 'rgba(0, 150, 136, 1)',
+              borderWidth: 2,
+              pointBackgroundColor: 'rgba(0, 150, 136, 1)'
+            }]
+          },
+          options: {
+            scales: {
+              r: {
+                suggestedMin: 0,
+                suggestedMax: 100
+              }
+            }
+          }
+        });
+        resultDiv.style.display = 'block';
+      } catch (error) {
+        console.error(error);
+        alert('An error occurred while submitting.');
+      }
+      document.getElementById('submit-btn').disabled = false;
+    });
+  </script>
+</body>
+</html>
