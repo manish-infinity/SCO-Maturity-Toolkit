@@ -1,0 +1,13 @@
+{
+  "name": "digital-maturity-tool",
+  "version": "1.0.0",
+  "description": "Digital supply‑chain maturity assessment tool",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2"
+  }
+}
